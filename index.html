@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ballcat Dashboard</title>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVYDfefIwCL78cSfhWJIGkIfrEQV-kcXb0axOUDIwW8Q&s=10");
+      background-position: center top;
+      background-size: auto 100%;
+      filter: saturate(60%);
+      z-index: -1;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    h1 img {
+      width: 300px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav li {
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      margin: 8px 0;
+      padding: 14px;
+      cursor: pointer;
+      min-width: 220px;
+    }
+
+    .btn-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-content img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .desc {
+      display: none;
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 6px;
+      padding-left: 48px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>
+  <img src="https://i.imgur.com/lLIvIqb.png">
+</h1>
+
+<nav>
+<ul>
+
+<li onclick="handleClick(this, 'accounts.html')">
+  <div class="btn-content">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi4F1NdR0xy-kiHApZ7JAqkajVvj0_1xuJfDauANaJ4g&s=10">
+    <span>Accounts</span>
+  </div>
+  <div class="desc">Muestra las cuentas de los jugadores</div>
+</li>
+
+<li onclick="handleClick(this, null)">
+  <div class="btn-content">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi4F1NdR0xy-kiHApZ7JAqkajVvj0_1xuJfDauANaJ4g&s=10">
+    <span>Levels</span>
+  </div>
+  <div class="desc">Muestra los niveles creados</div>
+</li>
+
+<!-- Repite el patrón para los demás botones -->
+
+</ul>
+</nav>
+
+<script>
+function handleClick(el, link) {
+  if (!el.classList.contains("opened")) {
+    document.querySelectorAll(".desc").forEach(d => d.style.display = "none");
+    document.querySelectorAll("li").forEach(l => l.classList.remove("opened"));
+
+    el.querySelector(".desc").style.display = "block";
+    el.classList.add("opened");
+  } else {
+    if (link) {
+      window.location.href = link;
+    }
+  }
+}
+</script>
+
+</body>
+<style>html{
+ color:darkviolet;
+ font-size:25px;
+ font-weight:600;
+}
+</style><script>/*Here write your javascript code*/</script></html>
